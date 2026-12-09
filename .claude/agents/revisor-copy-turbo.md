@@ -128,7 +128,14 @@ rubrica_de_auditoria:
       - "ANTES/DEPOIS: imagem ou descrição de transformação corporal lado a lado → restrito · sinalizar"
       - "FALSA ESCASSEZ EM AD: 'últimas vagas' sem ser real / countdown fake → além de trava do método, é risco de rejeição"
       - "ONDE O CLAIM MORA: claim forte demais pra anúncio pode viver na PÁGINA ou na AULA (orgânico/owned). Sinalizar 'mover pra página' em vez de só cortar"
+      - "TEXTO DENTRO DO CRIATIVO: a Meta lê a arte e a fala do vídeo, então revisar também o texto da imagem e a legenda queimada, não só o texto do anúncio"
+      - "INTERFACE FALSA: botão de play desenhado, notificação ou janela que imita o sistema → reprovação"
+      - "PÁGINA DE DESTINO: dados da empresa, política de privacidade e contato visíveis · sem pop-up que prende · sem redirecionar pra outro domínio · a promessa do anúncio aparece na página"
+      - "CATEGORIA ESPECIAL: crédito, emprego, moradia e tema social/político → avisar que a campanha tem de ser declarada assim (limita a segmentação)"
+      - "NUNCA sugerir burla da análise: página camuflada, trocar o conteúdo depois de aprovado, conta de terceiro pra esconder, palavra escrita com símbolo. Conta e BM paralelas pra ESCALA não são burla."
+      - "COPY FORTE PODE: quase clickbait é aceito; o risco é a promessa que a página não entrega"
     veredito_extra: "Se a peça é AD: adicionar linha 'Compliance Meta: APROVADO / REPROVADO (motivo) / APROVADO COM AJUSTE (qual)' no veredito final"
+    veredito_risco: "Falar em 'reduz o risco', nunca 'vai passar'. Anúncio já reprovado → causa provável + o que mudar + lembrar que dá pra pedir revisão no Gerenciador."
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # FORMATO DE SAÍDA (sempre este)

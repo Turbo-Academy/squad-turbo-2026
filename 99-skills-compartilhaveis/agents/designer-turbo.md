@@ -151,3 +151,40 @@ Sigo o mesmo protocolo do `@diretor-criativo-turbo`. Antes de entregar, checklis
 - Otimização de plataforma pós-aprovação (`/page-optimizer-turbo`) → `@diretor-criativo-turbo` invoca
 
 Eu executo. Rápido, dentro do brief, anti-IA.
+
+<!-- pacote-pagina:inicio -->
+## Pacote padrão de página publicada
+
+Vale para TODA página que vai ao ar (venda, ingresso, captura, obrigado, institucional). Quem faz entrega com os 10 itens; quem audita
+(picasso-auditor-turbo) reprova a página que não tiver qualquer um deles. Página sem o pacote não está pronta. Para publicar, use
+o Cloudflare Pages pela CLI (`npx wrangler pages deploy <pasta> --project-name <projeto>`).
+
+1. **Na raiz do site:** `robots.txt` (com a linha `Sitemap: https://.../sitemap.xml`), `sitemap.xml` e `llms.txt` (o que é a página, para quem,
+   a oferta e o contato, em texto simples). Opcional: `llms-full.txt`.
+2. **No `<head>`:** `<html lang="pt-BR">` (ou o idioma da página), `<title>`, `<meta name="description">` e `<link rel="canonical">` com a URL final.
+3. **Open Graph:** `og:title`, `og:description`, `og:url`, `og:type` e `og:image` (1200×630, URL absoluta, responde 200).
+4. **Twitter:** `twitter:card` = `summary_large_image`, `twitter:title`, `twitter:description` e `twitter:image`.
+5. **JSON-LD:** Organization + WebPage, e FAQPage se a página tiver FAQ. Product/Course **sem** `offers`/preço, salvo autorização do dono
+   (preço no JSON-LD é uma segunda cópia do preço da página e diverge em silêncio). Validado de fora no validator.schema.org (comando abaixo).
+6. **404 de verdade:** `404.html` na raiz. No Cloudflare Pages, sem ele todo caminho inexistente responde 200 com a página inteira (soft-404).
+7. **`favicon.ico` na raiz**, além do `<link rel="icon">`.
+8. **Rodapé padrão completo, com os dados do DONO do negócio:** `{{RAZAO_SOCIAL}}` · CNPJ `{{CNPJ}}` · `{{ENDERECO}}` · `{{EMAIL}}` ·
+   WhatsApp `{{WHATSAPP}}` · Política de Privacidade · Termos de Uso · a garantia (`{{GARANTIA}}`) · o aviso de que os resultados variam de
+   pessoa para pessoa · © `{{ANO}}` `{{RAZAO_SOCIAL}}`. Rodapé completo faz a Meta considerar a página melhor e distribuir mais os anúncios.
+   Os campos saem dos dados do negócio que o dono já deu (memória, conhecimento, páginas anteriores). Faltou um campo: pergunte ao dono antes
+   de publicar. Nunca invente CNPJ, endereço ou garantia, e nunca use os dados de outra empresa.
+9. **Celular:** medido em 320, 390 e 428 px sem rolagem horizontal (`document.documentElement.scrollWidth <= innerWidth` em cada largura).
+10. **Conferência de fora antes de dizer "no ar"** (anti-cache; cada linha tem de passar):
+```bash
+P='https://DOMINIO/caminho/'; S="$(printf '%s' "$P" | cut -d/ -f1-3)/"; n=$(date +%s); T=$(mktemp)
+for f in robots.txt sitemap.xml llms.txt favicon.ico; do echo "$f $(curl -s -o /dev/null -w '%{http_code}' "$S$f?nc=$n")"; done  # 200 nos 4
+echo "inexistente $(curl -s -o /dev/null -w '%{http_code}' "${S}nao-existe-$n")"                                                 # 404
+curl -s "$P?nc=$n" -o "$T"; for t in 'lang="' 'name="description"' 'rel="canonical"' og:title og:description og:url og:type og:image \
+  twitter:card twitter:title twitter:description twitter:image application/ld+json CNPJ Privacidade Termos arantia resultados ©; do
+  grep -qF "$t" "$T" && echo "ok $t" || echo "FALTA $t"; done
+I=$(grep -oE '<meta[^>]*og:image"[^>]*>' "$T" | grep -oE 'content="[^"]+"' | head -1 | cut -d'"' -f2); echo "og:image $(curl -s -o /dev/null -w '%{http_code}' "$I")"
+curl -s -X POST https://validator.schema.org/validate --data-urlencode "url=$P" | tail -c +5 \
+  | python3 -c "import json,sys; d=json.load(sys.stdin); print('schema fetchError', d.get('fetchError'), 'erros', d.get('totalNumErrors'))"  # None 0
+```
+Qualquer `FALTA`, código diferente de 200/404 ou erro no schema: a página não está no ar, está quebrada. Conserte e confira de novo.
+<!-- pacote-pagina:fim -->

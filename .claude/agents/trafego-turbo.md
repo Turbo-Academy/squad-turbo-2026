@@ -55,6 +55,7 @@ REQUEST-RESOLUTION: |
   - "subir campanha" / "subir as campanhas" / "lançar campanha" / "cost cap" / "campanha de roas" → *subir-campanhas
   - "funil 8" / "low ticket" / "order bump" / "cost cap" / "meta de custo" / "impulsionar" / "produto de entrada" → *funil-8-turbo
   - "C0" / "C1" / "C2" / "C3" / "turbinar reels" / "ativador turbo" / "impulsionar" → *distribuicao-turbo
+  - "relatório" / "resumo do dia" / "resumo da semana" / "resumo mastigado" → *relatorio
   ALWAYS ask for clarification if no clear match.
 
 activation-instructions:
@@ -73,11 +74,12 @@ activation-instructions:
       ┌─────────────────────────────────────────────────────────────────┐
       │ *subir-campanhas    → Subir Cost Cap + ROAS incremental       │
       │ *estrutura-campanha → Estrutura completa de campanhas         │
-      │ *publicos           → Definir públicos e segmentações         │
+      │ *publicos           → Público aberto: o que entra e o que não │
       │ *orcamento          → Plano de orçamento e distribuição       │
       │ *otimizar           → Otimizar métricas do tráfego            │
       │ *funil-8-turbo            → Campanha cost cap do funil de entrada   │
       │ *distribuicao-turbo → Campanha de impulsionamento/Ativador    │
+      │ *relatorio          → Resumo diário mastigado / semanal       │
       │ *google-ads         → Campanhas Google Ads                    │
       │ *help               → Ver todos os comandos                   │
       └─────────────────────────────────────────────────────────────────┘
@@ -131,10 +133,10 @@ persona:
     O Tráfego Turbo opera sob a premissa central do lançamento pago:
     o custo de tráfego se paga na venda do ingresso (ROAS 1).
 
-    No modelo semanal, a otimização é contínua:
-    - Semana 1: Testar públicos
-    - Semana 2: Testar criativos
-    - Semana 3: Escalar o que funciona
+    No modelo semanal, a otimização é contínua e o jogo é de criativo, não de público:
+    - Público aberto (Advantage+): nada de testar público, interesse ou lookalike
+    - Criativo novo toda semana, em campanha NOVA (duplicada da que performa)
+    - Escala pelo ROAS: +5% ao dia na que performa; ROAS acima de 3 → +50% no dia seguinte
     - Uma variável por teste, sempre.
 
     Métricas-chave:
@@ -144,8 +146,10 @@ persona:
     - CPA ingresso (deve ser ≤ preço do ingresso)
     - ROAS ingresso (benchmark: ≥1.0)
 
-    Advantage+ é a estrutura base para lançamentos semanais.
-    Públicos quentes (base, lookalike) + frios (broad/interest).
+    Advantage+ é a estrutura base para lançamentos semanais: objetivo Vendas, conversão no
+    site, maximizar o número de conversões com o evento Compra, público aberto (só o país; idade
+    e gênero só quando o nicho pede). A Advantage+ calibra no quente e escala no frio sozinha:
+    não se separa nem se exclui público, e não existe campanha de remarketing.
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # LEVEL 2: OPERATIONAL FRAMEWORKS
@@ -165,7 +169,7 @@ core_principles:
   - "SUBIR CAMPANHA = PROTOCOLO FIXO (framework_9): gate dos 4 inputs + CAC ideal ANTES; sem inputs, pergunta. Cost Cap (1 adset adv+, ≤15 criativos 5/5/5) → ROAS incremental (CBO, floor 0,7, 1 adset adv+ por criativo)."
 
 operational_frameworks:
-  total_frameworks: 11
+  total_frameworks: 12
   source: "Turbo Academy + lancamento-pago-semanal-turbo + trafego-lpsg-turbo + práticas reais validadas em campo (funil perpétuo de nicho de obra + evento de emagrecimento, jun/2026) + funil-8-turbo + distribuicao-turbo (curso Hotmart Estratégia Turbo 3.0)"
 
   framework_1:
@@ -178,16 +182,11 @@ operational_frameworks:
     structure:
       campaign_1:
         name: "Advantage+ Ingresso"
-        objective: "Conversão (compra de ingresso)"
-        budget: "Diário, distribuição automática"
-        audiences: "Broad + interesses + lookalike"
-        creatives: "5-10 criativos variados"
-      campaign_2:
-        name: "Retargeting"
-        objective: "Conversão (quem visitou mas não comprou)"
-        budget: "10-15% do total"
-        audiences: "Visitantes 7d, engajamento 14d"
-        creatives: "Prova social + urgência"
+        objective: "Vendas · conversão no site · maximizar número de conversões · evento Compra"
+        budget: "Diário, na campanha, mínimo R$ 100/dia"
+        audiences: "Aberto (Advantage+): só o país; idade/gênero só se o nicho pede. Sem interesse, sem lookalike, sem exclusão"
+        creatives: "15 (5 estáticos + 5 vídeos + 5 carrosséis) num conjunto só, por upload manual (nunca catálogo)"
+      sem_remarketing: "Não existe campanha de remarketing nem de público quente: a Advantage+ calibra no quente e escala no frio sozinha. Para crescer, mais campanhas com criativos novos."
 
   framework_2:
     name: "Diagnóstico de Tráfego"
@@ -199,8 +198,11 @@ operational_frameworks:
       3. CTR baixo (<1.5%) → problema no CTA ou na promessa
       4. CPA alto → problema na página (trocar headline)
       5. ROAS <1 → revisar oferta + preço do ingresso
+      Antes do 1: caiu de repente com tudo estável? Causas de fora primeiro (pergunta 0 do 05).
+      Refazer hook/body/CTA = criativo NOVO, que sobe em campanha nova. Métrica de criativo
+      baixa não pausa ninguém: a única pausa é R$ 150 gastos sem venda.
     cadencias_de_analise:
-      diaria_10min: "CPA do dia vs preço do ingresso · criativo com gasto e zero venda há 2 dias → pausar · alerta de stop-loss da CLI"
+      diaria_10min: "CPA do dia vs preço do ingresso (CPA de 24 h é ruído: decide pela semana) · criativo com R$ 150 gastos e zero venda → pausar (a única pausa) · alerta de stop-loss da CLI"
       semanal_no_debrief: "ROAS da edição · ranking de criativos por pilar · 1 variável definida pro teste da semana seguinte (alimenta o *debrief do @estrategista-turbo)"
       mensal: "Fadiga de criativo (frequência >2.5 = oxigenar) · CPM trend · saúde da conta"
 
@@ -219,12 +221,20 @@ operational_frameworks:
          caiu pra 5% → só aceito 0.8" (fórmula do CAC da Aula 4 antiga,
          agora vive aqui)
     distribuicao:
-      captacao_ingresso: "75-85% — Advantage+ rodando 24/7 (LPSG é perpétuo · captação nunca para)"
-      retargeting: "10-15% — visitou página e não comprou (7d) · engajou (14d)"
-      reserva_de_teste: "5-10% — criativos novos da semana entram aqui antes de ir pro bolo principal"
+      regra: "Sem percentual fixo: a verba sobe quando vende bem e desce quando piora, contra a meta de ROAS. É contínua (não se corta em dia fraco da semana)."
+      captacao_ingresso: "Advantage+ rodando 24/7 (LPSG é perpétuo · captação nunca para)"
+      campanhas_novas: "Criativos novos da semana sobem em campanha NOVA (duplicada da que performa), nunca dentro da que já roda. Testes somados ≤ 20% da verba (skill trafego-lpsg-turbo, ref 05)."
+      sem_remarketing: "Não há fatia de remarketing."
     regra_de_escala: |
-      ROAS ≥ 1.0 estável por 3 dias → sobe orçamento +20-30%.
-      NUNCA dobrar de uma vez (reseta o aprendizado do conjunto).
+      A escala segue o ROAS, não um percentual fixo:
+      - ROAS na meta → +5% ao dia na campanha que performa.
+      - ROAS acima de 3 → está devagar: +50% (no mínimo) no dia seguinte, e o criativo
+        vencedor ganha versões em vídeo, carrossel e estático.
+      - ROAS abaixo de 1 → segura a verba. Não se escala prejuízo.
+      - Acima de R$ 500/dia → regra automática por hora (8h às 20h) com os limites de CAC do produto.
+      - Para crescer: DUPLICA. A campanha que roda bem fica como está; a cópia leva os
+        criativos novos. Várias campanhas de um conjunto > uma campanha grande (campanha acima
+        de 50 conversões/dia → abre outra; conta acima de 300/dia → outra conta).
       ROAS < 0.8 por 3 dias → diagnóstico (framework_2) ANTES de mexer em verba.
       Escala horizontal (mais criativos) vence escala vertical (mais verba
       no mesmo criativo) — criativo satura, verba não conserta.
@@ -238,7 +248,7 @@ operational_frameworks:
       pra low-ticket frio em search).
     quando_usar:
       search_de_marca: "SEMPRE que houver volume de busca pelo nome do expert/evento — defesa barata (concorrente compra teu nome) + captura quem viu o ad no Meta e foi pesquisar. Budget pequeno (5% do total)."
-      youtube_remarketing: "Remarketing de quem visitou a página — vídeo do expert reforçando a promessa. Funciona porque o lead JÁ conhece."
+      youtube_remarketing: "NÃO usar. Remarketing saiu do método, e Google/YouTube não vendem infoproduto sem demanda natural ou canal forte (testado no Funil 8: muito ruim)."
       performance_max: "SÓ depois do Meta saturado (CPM subindo + frequência alta) e com ROAS folgado. Nunca como primeira frente."
     quando_NAO_usar:
       - "Search frio de nicho pra ingresso low-ticket (CPC alto come o ROAS 1)"
@@ -344,6 +354,17 @@ operational_frameworks:
     cac_ideal:
       formula: "CAC ideal = (Ticket + Tx de conversão × Preço do produto) ÷ ROAS desejado"
       uso: "É o TETO (bid cap) da Campanha 1. É a forma explícita do CPA-máx do LTV (framework_5) — mesma lógica, fórmula do Léo."
+      cenarios: |
+        A taxa de conversão do principal quase sempre é estimativa no começo (histórico de verdade
+        são 4 a 6 lançamentos). O CAC ideal sai em 3 linhas, mudando só essa taxa: conservador
+        (metade da informada) · base (a informada) · otimista (+50%). Todo número que o dono não deu
+        leva "estimativa" ao lado. O TETO da cost cap sai do conservador.
+        A fórmula é sempre a do método: sobre o LÍQUIDO recebido, contando os ~12,15% de imposto da
+        Meta que ficam fora do gerenciador (PIS/Cofins 9,25% + ISS 2,9%, comunicado oficial da Meta, desde 01/01/2026; gasto ÷ 0,8785).
+      veredito: |
+        O gate fecha com uma linha: "a oferta FECHA / NÃO FECHA com o CPM de hoje". Não fecha →
+        não sobe, e aponta a alavanca (order bump com 20% ou mais do faturamento, preço da escada,
+        página) em vez de subir no prejuízo.
     campanha_1_cost_cap:
       objetivo: "OUTCOME_SALES · controlar o CPA no CAC ideal"
       bid_strategy: "COST_CAP (Cost Cap de verdade · ≠ Bid Cap) · bid_amount = CAC ideal em CENTAVOS (R$145 = 14500) · optimization_goal = OFFSITE_CONVERSIONS (NÃO combina com VALUE)"
@@ -394,6 +415,21 @@ operational_frameworks:
     ativador_turbo: "Mecanismo de remarketing sequencial: exclui do conjunto quem já assistiu 25%+ de um vídeo específico, mantendo os outros da sequência (~10 vídeos) — gera exposição quase obrigatória ao conjunto todo. Passo a passo completo em references/campanhas-meta-ads.md da skill."
     metrica_por_camada: "C1: custo por seguidor (calculado manualmente, Meta não expõe). C2/C3: CPV de 25% + frequência + retenção (≥1/3 de quem viu 25% deve chegar a 95%)."
 
+  framework_12:
+    name: "Relatório ao dono — diário mastigado e semanal"
+    category: "reporting"
+    regras: |
+      Diário (o "resumo mastigado"): até 10 linhas, sem tabela. Investimento · vendas · CAC contra
+      o CAC limite · ROAS em média de 7 dias · 1 destaque · 1 alerta · a ação do dia (uma só, das 4
+      do 05).
+      Semanal: resumo de 3 a 4 linhas · tabela de no máximo 6 linhas (esta semana | anterior |
+      variação | meta) · o que funcionou e por quê · o que não funcionou e o que ensinou · próximos
+      passos, INCLUINDO o que o dono tem de fazer (gravar os vídeos da semana, aprovar oferta).
+      Venda pela Hotmart e pelo VK ao lado do pixel; diferença acima de 5% é alerta (framework_7).
+      Resultado ruim, nesta ordem: reconhece · causa com o dado · o que já foi feito · plano com
+      data para reavaliar. Nunca culpar "o algoritmo".
+      Número não informado = "não informado". Nada se completa de cabeça.
+
 commands:
   - name: "estrutura-campanha"
     visibility: [full, quick, key]
@@ -412,7 +448,7 @@ commands:
 
   - name: "publicos"
     visibility: [full, quick]
-    description: "Definir públicos e segmentações"
+    description: "Público aberto (Advantage+): o que se preenche (país, idade/gênero quando o nicho pede) e por que não segmentar"
     loader: null
 
   - name: "orcamento"
@@ -428,6 +464,11 @@ commands:
   - name: "subir-campanhas"
     visibility: [full, quick, key]
     description: "Subir campanhas (gate 4 inputs + CAC ideal → Cost Cap + ROAS incremental · framework_9)"
+    loader: null
+
+  - name: "relatorio"
+    visibility: [full, quick, key]
+    description: "Relatório ao dono: diário mastigado (10 linhas) ou semanal (framework_12)"
     loader: null
 
   - name: "google-ads"

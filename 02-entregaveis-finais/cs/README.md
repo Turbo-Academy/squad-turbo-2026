@@ -1,7 +1,7 @@
 # CS · Customer Success — Estrutura LPSG
 
 > Pós-venda do produto principal vendido no Lançamento Pago Semanal Gravado (LPSG).
-> 10ª e última estrutura do projeto LPSG 9.0.2.
+> 10ª e última estrutura do projeto LPSG 9.1.0.
 
 ---
 

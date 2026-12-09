@@ -1,4 +1,4 @@
-# LPSG 9.0.2 · Squad Turbo
+# LPSG 9.1.0 · Squad Turbo
 
 > **Coloque seu lançamento pago semanal no ar em menos de 1 semana.**
 >

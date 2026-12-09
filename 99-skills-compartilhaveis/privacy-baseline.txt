@@ -59,6 +59,7 @@ Análise Diária
 Análise Estratégica
 Análise Instagram
 Análise Semanal
+Anúncio Click
 Apify Meta
 Aplica Etapas
 App Live
@@ -86,7 +87,6 @@ Ascensão Sociedade
 Aspas Georgia
 Aspect Ratio
 Assinatura Fixa
-Atenção Meta
 Ativador Turbo
 Atkinson Hyperlegible
 Atmospheric Background
@@ -124,6 +124,7 @@ Big Idea
 Big Mistake
 Big Number
 Big Promise
+Billing Hub
 Black Friday
 Bloomberg Businessweek
 Board Meeting
@@ -763,6 +764,8 @@ Members Area
 Menopausa Química
 Mensageria Completa
 Mensageria Diário
+Mentoria Avançada
+Mentoria Turbo
 Menu Iniciar
 Mercado Turbo
 Mesmo Corpo
@@ -897,6 +900,7 @@ Pause Fase
 Payment Settings
 Pedir Modo
 Pedir Permissão
+Pela Meta
 Pelo Meta
 Pending Review
 Perfect Pay
@@ -955,6 +959,7 @@ Princípio Marca
 Princípios Inegociáveis
 Princípios Universais
 Print Preview
+Privacidade Termos
 Privacy Tools
 Pro Max
 Problem Statement
@@ -1111,6 +1116,7 @@ Sem Pixel
 Sem Redux
 Sem Sacrifício
 Semanal Gravado
+Sempre Utility
 Sequência Obrigatória
 Serif Display
 Service Account
@@ -1282,6 +1288,7 @@ Uma Função
 Unique Mechanism
 Universal Instagram
 Universo Algorítmico
+Updated Sep
 Upload Drive
 Upload Google
 Urgência Biológica

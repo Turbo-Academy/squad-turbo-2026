@@ -1,4 +1,4 @@
-# Instalar o Squad Turbo 9.0.2
+# Instalar o Squad Turbo 9.1.0
 
 > Versão em texto do manual de instalação. A versão com botões de copiar e abas Mac/Windows está em [ta.turboacademy.com.br/squadturbo](https://ta.turboacademy.com.br/squadturbo/) e em [turbo-academy.github.io/squad-turbo-2026/instalacao-do-zero.html](https://turbo-academy.github.io/squad-turbo-2026/instalacao-do-zero.html).
 

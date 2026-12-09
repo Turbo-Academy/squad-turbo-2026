@@ -1,5 +1,30 @@
 # Changelog · Squad Turbo LPSG
 
+## 9.1.0 — 08/12/2026
+
+**Conteúdo atualizado: 17 skills e 5 agentes trazidos para o método de hoje**
+
+- **Página publicada com pacote padrão.** Toda página que vai ao ar sai com os 10 itens (robots, sitemap, llms.txt, metadados,
+  favicon, imagem de compartilhamento e o resto da lista). O bloco entrou nas skills de página (designer-senior, funil-8,
+  lovable-style, page-optimizer, pagina-design-premium, paginas-lpsg, criador-paginas-low-ticket) e nos agentes designer,
+  diretor-criativo e picasso-auditor, que reprova página sem o pacote. Publicação: Cloudflare Pages pela CLI
+  (`npx wrangler pages deploy`).
+- **Tráfego (trafego-lpsg-turbo, criativos-lpsg-turbo, agente trafego-turbo).** Diagnóstico antes de mexer, a oferta precisa
+  passar no portão antes de subir verba, relatório do dia/semana (`*relatorio`), diversidade real na batelada de criativos.
+  Escala pelo ROAS: público aberto, criativo novo toda semana em campanha nova, +5% ao dia na que performa, ROAS acima de 3
+  sobe forte no dia seguinte, abaixo de 1 segura a verba. Parâmetros de rastreamento conferidos em todo anúncio publicado.
+- **Revisor de copy.** Passa a revisar o texto dentro do criativo e a página de destino contra as regras da Meta (interface
+  falsa, categoria especial, promessa que a página não entrega) e nunca sugere burla da análise.
+- **Mensageria e automações (mensageria-lpsg-turbo, automacoes-lpsg-turbo).** Na API oficial do WhatsApp, template sempre
+  *utility* e só com conteúdo utility de verdade; venda vai em texto livre. A sequência automática de recuperação D+1 a D+7
+  virou histórico: o que vale é resposta 1:1 a quem abriu conversa de compra.
+- **Oferta e páginas.** Passo novo "promessa por estrutura" em oferta-lpsg-turbo, paginas-lpsg-turbo e
+  criador-paginas-low-ticket-turbo.
+- **Segurança.** instagram-analise-estrategica-turbo confere o token só pelo tamanho, sem imprimir parte do segredo.
+- **watch.** Funciona com o ffmpeg 9 (que tirou a opção `-vsync`) e continua funcionando nos ffmpeg antigos.
+- Instalador, contagens (49 skills · 13 agentes) e caminho de instalação iguais aos da 9.0.2. Quem já tem instalado roda a
+  mensagem de atualizar do manual; o que você tinha editado vai para `~/.claude/squad-turbo-backups/` antes da troca.
+
 ## 9.0.2 — 12/10/2026
 
 **Texto: o instalador não atribui causa que não provou**
